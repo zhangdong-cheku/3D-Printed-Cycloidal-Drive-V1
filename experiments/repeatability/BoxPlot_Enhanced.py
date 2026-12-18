@@ -1,16 +1,18 @@
 # 增强版箱线图（Box Plot）
 # 用于分析"百分表测量误差"的分布情况，包含详细统计信息标注
 
+import os
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 
 # 设置中文字体
-plt.rcParams['font.sans-serif'] = ['SimHei']
+plt.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei', 'DejaVu Sans']
 plt.rcParams['axes.unicode_minus'] = False
 
-# 读取数据
-df = pd.read_excel('data.xlsx', sheet_name='Sheet1')
+# 读取数据（基于脚本所在目录解析，支持任意工作目录运行）
+DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.xlsx')
+df = pd.read_excel(DATA_PATH, sheet_name='Sheet1')
 
 # 计算统计量
 error_data = df['百分表测量误差']

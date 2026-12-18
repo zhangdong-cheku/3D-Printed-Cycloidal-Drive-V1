@@ -2,6 +2,15 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.2.0] - 2026-12-18
+
+### 深度代码优化、参数化设计与全套工程方案 / Code, Design & Turnkey Solution Upgrade
+- **代码优化**：新增安全增强版位置闭环固件 [`firmware/position_lock/position_lock_v2.ino`](./firmware/position_lock/position_lock_v2.ino)：修复原版 `STOP` 指令输出 `2200 us` 误触发双向电调满油门/校准的风险，统一改用安全中立脉宽 `1470 us`；加入 AS5600 I2C 连续 5 次断线自动急停保护、抗积分饱和与 `JSON` 遥测。
+- **代码优化**：修复 `BoxPlot_Enhanced.py` 相对路径读取问题，并新增零外部依赖的重复定位统计 CLI [`experiments/repeatability/analyze_repeatability.py`](./experiments/repeatability/analyze_repeatability.py)（直接解析 120 组 `data.xlsx`，输出均值、标准差、RMSE、3σ 与分起始角统计）。
+- **代码优化**：新增自动化测试 [`tests/test_repeatability.py`](./tests/test_repeatability.py) 验证 120 组实测数据集统计指标。
+- **设计优化**：新增兼容 `AISCAD` 的参数化模型 `cad/parametric/bearing_spacer_mr106.scad` 与工程设计优化报告 `docs/DESIGN_OPTIMIZATION.md`。
+- **中英文系统说明与全套方案**：新增 `docs/SYSTEM_SPEC_ZH.md`、`docs/SYSTEM_SPEC_EN.md`、`docs/FULL_SOLUTION_ZH.md`、`docs/FULL_SOLUTION_EN.md` 及机读 `bom/BOM.csv`。
+
 ## [v1.1.0] - 2026-12-18
 
 ### 整理与升级 / Repository Upgrade & Standardization
