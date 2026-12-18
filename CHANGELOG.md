@@ -2,6 +2,14 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.3.0] - 2026-12-18
+
+### AISCAD `.scadz` 物理运动仿真与完善方案落地 / AISCAD Physics Simulation & Engineering Upgrade
+- **AISCAD 原生 `.scadz` 与物理仿真 GIF**：为全部参数化 CAD 资产添加 `.scadz` 工程包，并构建多部件刚体物理仿真总装 [`aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz`](./aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz)，在 AISCAD Studio 0.2.1 (`MuJoCo 4.1.0`) 实测通过并录制动态仿真 [`aiscad/cycloidal_drive_v1_aiscad_sim.gif`](./aiscad/cycloidal_drive_v1_aiscad_sim.gif)。
+- 按实测 STL 几何修正 MR106 轴承隔圈尺寸为 `ID=6.16 mm, OD=8.00 mm, H=2.00 mm`（12 颗成套排版），并导出可直接打印的 [`cad/stl/bearing_spacer_mr106_x12.stl`](./cad/stl/bearing_spacer_mr106_x12.stl) 与 [`cad/stl/cycloidal_disk_tuner_v1.stl`](./cad/stl/cycloidal_disk_tuner_v1.stl)。
+- 新增重复定位精度实验字段与百分表折算规范 [`experiments/repeatability/README.md`](./experiments/repeatability/README.md)。
+- 在 AISCAD **MuJoCo 4.1.0** 接触力学引擎中构建真实针齿-摆线轮啮合物理仿真总装，并在 CI 中新增 Mega 2560 `position_lock_v2.ino` 编译校验。
+
 ## [v1.2.0] - 2026-12-18
 
 ### 深度代码优化、参数化设计与全套工程方案 / Code, Design & Turnkey Solution Upgrade

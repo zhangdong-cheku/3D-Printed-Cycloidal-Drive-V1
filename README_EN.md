@@ -53,6 +53,31 @@ It pairs a first-stage planetary gear train with a second-stage **dual 180°-off
 
 ---
 
+<!-- AISCAD_SECTION_START -->
+## ⚡ AISCAD Parametric CAD (`.scadz`) & Physics Simulation (v1.3.0)
+
+> **Required CAD & Simulation Tool**: All parametric CAD assets and multi-body mechanism assemblies in this repository include native **`.scadz`** archives designed to be opened, customized, and simulated in **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** (verified with Manifold CSG compilation and `MuJoCo 4.1.0` `20`-node rigid-body dynamics).
+
+<p align="center">
+  <img src="./aiscad/cycloidal_drive_v1_aiscad_sim.gif" alt="3D-Printed-Cycloidal-Drive-V1 AISCAD Physics Simulation GIF" width="680"/>
+</p>
+
+| `.scadz` Archive | Type | How to Open & Simulate |
+|---|---|---|
+| **[`aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz`](./aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz)** | **⚡ Multi-Body Physics Simulation Assembly** (`assembly` + `sim.rigid`) | Open in **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** and click **"▶ Start Physics Simulation"** to run live dynamics (see [`aiscad/README.md`](./aiscad/README.md)) |
+| [`aiscad/bearing_spacer_mr106.scadz`](./aiscad/bearing_spacer_mr106.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+| [`aiscad/cycloidal_disk_tuner_v1.scadz`](./aiscad/cycloidal_disk_tuner_v1.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+| [`cad/parametric/bearing_spacer_mr106.scadz`](./cad/parametric/bearing_spacer_mr106.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+| [`cad/parametric/cycloidal_disk_tuner_v1.scadz`](./cad/parametric/cycloidal_disk_tuner_v1.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+
+### v1.3.0 Engineering Highlights
+- Calibrated MR106 bearing spacer to exact CAD-measured `ID=6.16 mm, OD=8.00 mm, H=2.00 mm` (12-pc tray) and exported ready-to-print [`cad/stl/bearing_spacer_mr106_x12.stl`](./cad/stl/bearing_spacer_mr106_x12.stl) & [`cad/stl/cycloidal_disk_tuner_v1.stl`](./cad/stl/cycloidal_disk_tuner_v1.stl).
+- Documented dial-indicator experimental methodology and column units in [`experiments/repeatability/README.md`](./experiments/repeatability/README.md).
+- Built a real **MuJoCo 4.1.0** lobe-to-pin contact physics simulation assembly in AISCAD and added Mega 2560 firmware build CI.
+
+---
+<!-- AISCAD_SECTION_END -->
+
 ## Repository Structure
 
 ```text

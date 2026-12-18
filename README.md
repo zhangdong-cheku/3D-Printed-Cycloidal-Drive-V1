@@ -53,6 +53,31 @@
 
 ---
 
+<!-- AISCAD_SECTION_START -->
+## ⚡ AISCAD 参数化 CAD (`.scadz`) 与物理运动仿真 (v1.3.0)
+
+> **专用打开与物理仿真软件**：本仓库所有参数化 CAD 资产及整机多体运动机构均已提供原生 **`.scadz`** 工程包，需使用 **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** 打开、调参拆解并运行刚体物理仿真（已通过 Manifold 几何编译与 `MuJoCo 4.1.0` `20` 刚体节点动态仿真测试）。
+
+<p align="center">
+  <img src="./aiscad/cycloidal_drive_v1_aiscad_sim.gif" alt="3D-Printed-Cycloidal-Drive-V1 AISCAD 物理运动仿真动画" width="680"/>
+</p>
+
+| `.scadz` 资产路径 | 类型 | 打开与测试说明 |
+|---|---|---|
+| **[`aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz`](./aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz)** | **⚡ 多部件物理运动仿真总装包** (`assembly` + `sim.rigid`) | 用 **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 运动（详细说明见 [`aiscad/README.md`](./aiscad/README.md)） |
+| [`aiscad/bearing_spacer_mr106.scadz`](./aiscad/bearing_spacer_mr106.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+| [`aiscad/cycloidal_disk_tuner_v1.scadz`](./aiscad/cycloidal_disk_tuner_v1.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+| [`cad/parametric/bearing_spacer_mr106.scadz`](./cad/parametric/bearing_spacer_mr106.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+| [`cad/parametric/cycloidal_disk_tuner_v1.scadz`](./cad/parametric/cycloidal_disk_tuner_v1.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+
+### v1.3.0 工程升级要点
+- 按实测 STL 几何修正 MR106 轴承隔圈尺寸为 `ID=6.16 mm, OD=8.00 mm, H=2.00 mm`（12 颗成套排版），并导出可直接打印的 [`cad/stl/bearing_spacer_mr106_x12.stl`](./cad/stl/bearing_spacer_mr106_x12.stl) 与 [`cad/stl/cycloidal_disk_tuner_v1.stl`](./cad/stl/cycloidal_disk_tuner_v1.stl)。
+- 新增重复定位精度实验字段与百分表折算规范 [`experiments/repeatability/README.md`](./experiments/repeatability/README.md)。
+- 在 AISCAD **MuJoCo 4.1.0** 接触力学引擎中构建真实针齿-摆线轮啮合物理仿真总装，并在 CI 中新增 Mega 2560 `position_lock_v2.ino` 编译校验。
+
+---
+<!-- AISCAD_SECTION_END -->
+
 ## 目录结构
 
 ```text

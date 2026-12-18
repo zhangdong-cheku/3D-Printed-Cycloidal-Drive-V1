@@ -1,20 +1,25 @@
 // ============================================================================
-// 3D-Printed-Cycloidal-Drive-V1 — Parametric Epitrochoid Cycloidal Disk Tuner
-// Adjust `print_clearance` (0.10~0.25 mm) to match your 3D printer tolerance
+// 3D-Printed-Cycloidal-Drive-V1 — Parametric Epitrochoid Cycloidal Disk Tuner (v1.3.0)
+// Note on V1 70.115:1 Architecture:
+//   V1 combines a 3D-printed planetary input stage (ratio ~4.674:1) with a 15-lobe
+//   (16-pin) cycloidal output stage (15:1) -> total reduction = 70.115:1.
+//   Default disk outer envelope (~55.1 mm OD, 4.7 mm thickness) is calibrated to the
+//   measured STEP/STL cycloidal disk series; adjust `print_clearance` (0.12~0.22 mm)
+//   in AISCAD Customizer to tune backlash for your printer nozzle & filament.
 // ============================================================================
 
-$fn = 64;
+$fn = 72;
 
-ring_pin_count   = 16;    // Z_p: fixed outer ring pins (lobe count = Z_p - 1 = 15)
-ring_pcd         = 54.0;  // Pitch circle diameter of ring pins (mm)
+ring_pin_count   = 16;    // Z_p: fixed outer ring pins (cycloid lobe count = Z_p - 1 = 15)
+ring_pcd         = 59.0;  // Pitch circle diameter of ring pins (mm -> tip OD ~55.1 mm)
 ring_pin_d       = 5.0;   // Ring pin roller diameter (mm)
-eccentricity     = 1.25;  // Eccentric offset e (mm)
-disk_thickness   = 6.0;   // Single cycloidal disk thickness (mm)
-center_bearing_d = 18.0;  // 6701-2RS bearing OD (12x18x4 mm)
+eccentricity     = 1.15;  // Eccentric offset e (mm)
+disk_thickness   = 4.70;  // Measured single cycloidal disk thickness (mm)
+center_bearing_d = 18.0;  // 6701-2RS eccentric bearing OD (12x18x4 mm)
 output_pin_count = 6;     // Number of MR106 output pin holes
-output_pcd       = 32.0;  // Output pin pitch circle diameter (mm)
-output_pin_d     = 10.0;  // MR106 outer diameter (mm)
-print_clearance  = 0.16;  // FDM backlash / clearance compensation (mm)
+output_pcd       = 31.0;  // Output pin pitch circle diameter (mm)
+output_pin_d     = 10.0;  // MR106 bearing outer diameter (mm)
+print_clearance  = 0.16;  // FDM radial clearance compensation (mm)
 samples          = 240;
 
 function cycloid_pt(t, R, r_pin, e, N) =

@@ -1,4 +1,4 @@
-name: Python SDK & Documentation Checks
+name: Repeatability Analytics & Mega2560 Firmware CI
 
 on:
   push:
@@ -7,14 +7,30 @@ on:
     branches: [main]
 
 jobs:
-  verify:
+  pytest:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install pytest
-        run: python -m pip install --upgrade pip pytest
-      - name: Run offline SDK & protocol unit tests
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pytest openpyxl
+      - name: Run repeatability unit tests
         run: pytest -v tests
+
+  firmware-mega2560:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install AVR Core & Servo Library
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+          arduino-cli lib install "Servo"
+      - name: Compile position_lock_v2.ino
+        run: |
+          mkdir -p /tmp/position_lock_v2
+          cp firmware/position_lock/position_lock_v2.ino /tmp/position_lock_v2/
+          arduino-cli compile --fqbn arduino:avr:mega /tmp/position_lock_v2
