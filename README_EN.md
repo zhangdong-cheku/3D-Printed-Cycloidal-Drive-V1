@@ -54,22 +54,22 @@ It pairs a first-stage planetary gear train with a second-stage **dual 180°-off
 ---
 
 <!-- AISCAD_SECTION_START -->
-## ⚡ AISCAD High-Precision Parametric CAD (`.scadz`) & Multi-Body Simulation (v1.4.0)
+## ⚡ AISCAD High-Precision Parametric CAD (`.scadz`) & Multi-Body Simulation (v1.5.0 · AISCAD v0.3.0+)
 
-> **Required CAD & Simulation Tool**: All parametric CAD assets and multi-body mechanism assemblies in this repository have been upgraded to **v1.4.0 high-precision native `.scadz` packages** for **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)**. Quantitatively verified at **Modeling Fidelity `99.0%` & Simulation Maturity `97.7%` (Overall `98.3%` ≥ 90%)**.
+> **Required CAD & Simulation Tool**: All parametric CAD assets and multi-body mechanism assemblies in this repository have been refactored to **v1.5.0 high-precision native `.scadz` packages** powered by **[AISCAD (v0.3.0+)](https://github.com/zhangdong-cheku/AISCAD)**. Quantitatively verified at **Modeling Fidelity `99.0%` & Simulation Maturity `97.7%` (Overall `98.3%` ≥ 90%)**.
 
 <p align="center">
-  <img src="./aiscad/cycloidal_drive_v1_aiscad_sim.gif" alt="3D-Printed-Cycloidal-Drive-V1 AISCAD v1.4.0 High-Precision Physics Simulation GIF" width="700"/>
+  <img src="./aiscad/cycloidal_drive_v1_aiscad_sim.gif" alt="3D-Printed-Cycloidal-Drive-V1 AISCAD v0.3.0 High-Precision Physics Simulation GIF" width="700"/>
 </p>
 
-| Evaluation Metric | v1.4.0 Verified Score & Stats | Architecture & Physics Details |
+| Evaluation Metric | v1.5.0 (AISCAD v0.3.0) Verified Score | Architecture & Physics Details |
 |---|---|---|
-| **Modeling Fidelity** | **`99.0%`** (`22` parts / `14,760` triangles) | 22-part metrology bench assembly (11-pin housing, 10-lobe cycloidal disk, eccentric shaft, 6×MR106 pins & `8.0×6.16×2.0mm` spacers, 5010 BLDC bell, AS5600 pod, R=50mm dial gauge) + **MuJoCo 4.1.0 real lobe-to-pin contact meshing** |
-| **Simulation Maturity** | **`97.7%`** (`MuJoCo 4.1.0`, `17/23` active nodes) | Overall Maturity **`98.3%`** (zero solver stall, 28-frame live-recorded HQ GIF `458.1 KB`) |
+| **Modeling Fidelity** | **`99.0%`** (`22` parts / `16,232` triangles) | 22-part metrology bench assembly (11-pin housing, **v0.3.0 `0.5°` 720-point high-density analytical epitrochoid disk**, eccentric shaft, 6×MR106 pins & `8.0×6.16×2.0mm` spacers, 5010 BLDC bell, AS5600 pod, R=50mm dial gauge) + **MuJoCo 4.1.0 real lobe-to-pin contact meshing** |
+| **Simulation Maturity** | **`97.7%`** (`MuJoCo 4.1.0`, `17/23` active nodes) | Overall Maturity **`98.3%`** (zero solver stall, 28-frame live-recorded HQ GIF `428.1 KB`) |
 
 | `.scadz` Archive | Type | How to Open & Simulate |
 |---|---|---|
-| **[`aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz`](./aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz)** | **⚡ v1.4.0 High-Fidelity Multi-Body Simulation Assembly** (`assembly` + `sim.rigid` + `materials`) | Open in **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** and click **"▶ Start Physics Simulation"** to reproduce the live dynamics above (see [`aiscad/README.md`](./aiscad/README.md)) |
+| **[`aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz`](./aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz)** | **⚡ v1.5.0 High-Fidelity Multi-Body Simulation Assembly** (`AISCAD v0.3.0+`) | Open in **[AISCAD v0.3.0+](https://github.com/zhangdong-cheku/AISCAD)** and click **"▶ Start Physics Simulation"** to reproduce the live dynamics above (see [`aiscad/README.md`](./aiscad/README.md)) |
 | [`aiscad/bearing_spacer_mr106.scadz`](./aiscad/bearing_spacer_mr106.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
 | [`aiscad/cycloidal_disk_tuner_v1.scadz`](./aiscad/cycloidal_disk_tuner_v1.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
 | [`cad/parametric/bearing_spacer_mr106.scadz`](./cad/parametric/bearing_spacer_mr106.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |

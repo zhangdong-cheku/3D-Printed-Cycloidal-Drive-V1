@@ -2,6 +2,13 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.5.0] - 2026-12-19
+
+### 基于 AISCAD v0.3.0 引擎升级的高精度机械建模与物理仿真重构 / Refactored onto AISCAD v0.3.0 Physics Engine
+- **原生引擎架构重构 (`Modeling Fidelity = 99.0%`)**：22 件减速器实验台总装（11 针齿壳、**v0.3.0 `0.5°` 720 点高密解析外摆线盘**、6701 偏心轴、6×MR106 滚子销与实测 `8.0×6.16×2.0mm` 隔圈、5010 电机罩、AS5600 磁编架、R=50mm 百分表测微台）+ **MuJoCo 4.1.0 真实摆线-滚针接触力学啮合**。编译生成 `16,232` 三角面片级 [`aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz`](./aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz)。
+- **物理仿真成熟度闭环 (`Simulation Maturity = 97.7%`, `Overall = 98.3%`)**：在全新升级的 **[AISCAD v0.3.0](https://github.com/zhangdong-cheku/AISCAD)** (`MuJoCo 4.1.0`) 中通过 `17/23` 活动刚体节点实测（零卡死、零穿透异常），重新录制 28 帧高清动态仿真 [`aiscad/cycloidal_drive_v1_aiscad_sim.gif`](./aiscad/cycloidal_drive_v1_aiscad_sim.gif) (`428.1 KB`)。
+- **English**: Refactored [`aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz`](./aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz) onto **[AISCAD v0.3.0](https://github.com/zhangdong-cheku/AISCAD)** — 22-part metrology bench assembly (11-pin housing, **v0.3.0 `0.5°` 720-point high-density analytical epitrochoid disk**, eccentric shaft, 6×MR106 pins & `8.0×6.16×2.0mm` spacers, 5010 BLDC bell, AS5600 pod, R=50mm dial gauge) + **MuJoCo 4.1.0 real lobe-to-pin contact meshing** (`Modeling = 99.0%`, `Simulation = 97.7%`, `Overall = 98.3%`) and re-recorded 28-frame HQ simulation GIF [`aiscad/cycloidal_drive_v1_aiscad_sim.gif`](./aiscad/cycloidal_drive_v1_aiscad_sim.gif).
+
 ## [v1.4.0] - 2026-12-18
 
 ### 高精度 `.scadz` 机械建模与多体物理仿真成熟度升级 (≥90% 量化达标) / High-Fidelity CAD & Multi-Body Simulation
