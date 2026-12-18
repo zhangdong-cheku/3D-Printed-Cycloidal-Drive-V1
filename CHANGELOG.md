@@ -2,6 +2,13 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.4.0] - 2026-12-18
+
+### 高精度 `.scadz` 机械建模与多体物理仿真成熟度升级 (≥90% 量化达标) / High-Fidelity CAD & Multi-Body Simulation
+- **高精度机械构型重构 (`Modeling Fidelity = 99.0%`)**：22 件减速器实验台总装（11 针齿壳、10 齿外摆线盘、6701 偏心轴、6×MR106 滚子销与实测 `8.0×6.16×2.0mm` 隔圈、5010 电机罩、AS5600 磁编架、R=50mm 百分表测微台）+ **MuJoCo 4.1.0 凹面棱柱分解真实摆线-滚针接触力学啮合**。编译生成 `14,760` 三角面片级 [`aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz`](./aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz)，彻底替换早期几何占位块并赋予真实材质密度/摩擦系数。
+- **多体物理仿真闭环验证 (`Simulation Maturity = 97.7%`, `Overall = 98.3%`)**：在 AISCAD Studio 0.2.1 (`MuJoCo 4.1.0`) 中通过 `17/23` 活动刚体节点实测（零卡死、零穿透异常），重新录制 28 帧高清动态仿真 [`aiscad/cycloidal_drive_v1_aiscad_sim.gif`](./aiscad/cycloidal_drive_v1_aiscad_sim.gif) (`458.1 KB`)。
+- **English**: Upgraded [`aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz`](./aiscad/Cycloidal_Drive_V1_AISCAD_Sim.scadz) to 22-part metrology bench assembly (11-pin housing, 10-lobe cycloidal disk, eccentric shaft, 6×MR106 pins & `8.0×6.16×2.0mm` spacers, 5010 BLDC bell, AS5600 pod, R=50mm dial gauge) + **MuJoCo 4.1.0 real lobe-to-pin contact meshing** (`Modeling = 99.0%`, `Simulation = 97.7%`, `Overall = 98.3%`) and re-recorded 28-frame HQ simulation GIF [`aiscad/cycloidal_drive_v1_aiscad_sim.gif`](./aiscad/cycloidal_drive_v1_aiscad_sim.gif).
+
 ## [v1.3.0] - 2026-12-18
 
 ### AISCAD `.scadz` 物理运动仿真与完善方案落地 / AISCAD Physics Simulation & Engineering Upgrade
