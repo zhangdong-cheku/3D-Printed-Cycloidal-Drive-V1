@@ -1,100 +1,154 @@
-# Berkeley robot joint optimization - 高性能摆线减速器
+<div align="center">
 
+# 3D-Printed Cycloidal Drive V1
 
-##  点击图片查看视频
-[![青潮智科 (UntHub) 视频介绍](images1/680X386.jpg)](https://www.bilibili.com/video/BV1g6nszREnb)
+**70.115:1 3D 打印机器人行星摆线复合减速器（伯克利关节复刻优化 V1）**  
+一级行星 + 二级双摆线复合传动 · PLA 3D 打印 · Arduino Mega2560 + AS5600 + 双向电调 PID 闭环 · 120 组实测重复定位精度数据
 
+[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-f59f00.svg)](./LICENSE)
+[![Ratio](https://img.shields.io/badge/Gear%20Ratio-70.115%3A1-2563eb.svg)](#核心参数与实测数据)
+[![Firmware](https://img.shields.io/badge/Control-Mega2560%20%2B%20AS5600%20PID-0f766e.svg)](#闭环控制固件与精度实测)
+[![Upgrade](https://img.shields.io/badge/Next%20Gen-Cycloidal%20Drive%20V2%20(225%3A1)-7c3aed.svg)](https://github.com/zhangdong-cheku/3D-Printed-Cycloidal-Drive-V2)
 
+**简体中文** | [English](./README_EN.md)
 
-
-
----
-
-
-
-##  项目概述
-**CycloidalReducer100** 是伯克利开源机器人项目中的摆线传动方案，进行深度优化与复刻的高精度减速器。它采用经典的摆线针轮啮合原理，具备**高扭矩密度、零背隙、长寿命**等优点，专为机器人关节、精密转台、自动化设备等对传动性能要求极高的场景设计。
-
-项目目标是为开源社区和工业界提供一个可靠、高性能、易于获取的减速器解决方案，推动先进机器人的创新与普及。
-
-CycloidalReducer100 is a high-precision reducer that has been deeply optimized and replicated for the cycloidal drive solution in the Berkeley open-source robotics project. It adopts the classic cycloidal pinwheel meshing principle and features high torque density, zero backlash, and long service life. It is specially designed for scenarios with extremely high requirements for transmission performance, such as robot joints, precision turntables, and automated equipment.
-
-The project's objective is to provide a reliable, high-performance, and easily accessible reducer solution for the open-source community and industry, promoting the innovation and popularization of advanced robots.
+</div>
 
 ---
 
-##  核心特性
-*   **高精度与零背隙**：精密的齿形优化与制造工艺，确保传动平稳，定位精准。
-*   **高扭矩密度**：紧凑的结构设计，在狭小空间内实现大的输出扭矩。
-*   **高刚性 & 抗冲击**：多齿同时啮合，承载能力强，适用于高动态负载场景。
-*   **长寿命与高可靠性**：关键部件采用高强度轴承钢并经特殊热处理，耐磨性好。
-*   **High precision and zero backlash**: Precise tooth profile optimization and manufacturing processes ensure smooth transmission and accurate positioning.
-*   **High torque density**: Compact structural design achieves large output torque in a confined space.
-*   **High rigidity & impact resistance**: Multiple teeth mesh simultaneously, with strong load-bearing capacity, suitable for high dynamic load scenarios.
-*   **Long service life and high reliability**: Key components are made of high-strength bearing steel and undergo special heat treatment, featuring excellent wear resistance.
----
+<p align="center">
+  <a href="https://www.bilibili.com/video/BV1g6nszREnb">
+    <img src="./assets/video_cover.jpg" alt="点击观看 Bilibili 演示视频" width="640"/>
+  </a>
+  <br/>
+  <sub>点击上方封面观看 Bilibili 完整演示视频（仓库内亦附有本地视频 <a href="./assets/行星摆线减速机视频.mp4">行星摆线减速机视频.mp4</a>）</sub>
+</p>
 
-##  技术规格
-| 参数               | 数值/描述                  | 单位/备注          |
-| :----------------- | :------------------------- | :----------------- |
-| **型号**           | Berkeley robot joint       | -                  |
-| **额定输出扭矩**   | 100                        | N·m                |
-| **峰值扭矩**       | 300                        | N·m                |
-| **减速比**         | 11, 17, 23, 29, 35, 43, 59, 71, 87 | 可选        |
-| **背隙**           | ≤ 5                        | arcmin (标准型)    |
-| **输入转速**       | ≤ 3000                     | rpm                |
-| **效率**           | ≥ 90%                      | -                  |
-| **重量**           | ≈ 8.5                      | kg                 |
-| **防护等级**       | IP65                       | -                  |
-| **安装方式**       | 法兰安装                   | -                  |
+## 项目简介
 
+**3D-Printed-Cycloidal-Drive-V1** 是基于伯克利开源机器人关节思路进行深度复刻与结构优化的 **3D 打印低成本机器人关节减速机 V1**（由 **墨刻具身工场 · 张工的车库 · [MOOC2.AI](https://mooc2.ai)** 按 **[CC-BY-SA-4.0](./LICENSE)** 协议开源）。
+
+该方案采用 **“一级行星齿轮 + 二级双片 180° 错相摆线针轮”** 的复合减速结构，总减速比达 **70.115:1**，全部结构件均可通过桌面级 FDM 3D 打印机（如拓竹系列 + PLA）低成本制造；同时配套开源 **Arduino Mega2560 + AS5600 磁编码器 + 双向电调位置闭环控制代码** 以及 **120 组百分表与编码器重复定位精度实验数据与 Python 统计分析脚本**。
+
+> [!TIP]
+> 本仓库在 **v1.1.0** 中已全面响应社区 **Issue #1**：彻底重整了原混乱目录、清理临时锁文件与重复文件、将许可证标准化为 `LICENSE`（CC-BY-SA-4.0）、移除了损坏的 0 字节间隔环文件并在 [`cad/README.md`](./cad/README.md) 给出精确替代方案。如需更高减速比（**225:1 双摆线**）与 **ESP32 SimpleFOC + BLE** 方案，欢迎同时查看升级版 **[`3D-Printed-Cycloidal-Drive-V2`](https://github.com/zhangdong-cheku/3D-Printed-Cycloidal-Drive-V2)**。
+
+<p align="center">
+  <img src="./assets/cycloidal_reducer_exploded_view.png" alt="70.115:1 行星摆线复合减速机爆炸视图" width="640"/>
+</p>
 
 ---
 
-## 项目展示
+## 核心参数与实测数据
 
-
-### 1. 整体外观
-![Berkeley robot joint optimization爆炸视图](images/cycloidal_reducer_100_exploded_view.png.png)<!-- 请替换为实际图片路径，并提供 alt 文本 -->
-*图：Berkeley robot joint optimization 整机装配体，展现了紧凑的设计与精湛的工艺。*
-
- <!--2. 爆炸视图-->
- <!--![爆炸视图](images/cycloidal_reducer_100_exploded_view.png.png) --><!-- 请替换为实际图片路径 -->
- <!--*图：减速器爆炸视图，清晰展示所有内部零件及其装配关系。*-->
-
- <!--3. 应用场景-->
-<!--  ![机器人关节应用](images/reducer_in_robot_arm.jpg)--> <!-- 请替换为实际图片路径 -->
-<!-- 图：CycloidalReducer100 应用于六轴工业机器人关节模组。*-->
+| 项目 | 实测 / 设计规格 | 说明 |
+|---|---|---|
+| **传动构型** | 一级行星齿轮 + 二级双片摆线针轮 | 双摆线片错相 180° 平衡惯性力与径向载荷 |
+| **总减速比** | **70.115 : 1** | 一级太阳轮（模数 1.5, 11 齿）+ 3× 行星轮（14 齿）+ 二级摆线 |
+| **制造工艺** | 桌面级 FDM 3D 打印（推荐拓竹 + PLA） | 壳体 50%~60% 填充，摆线轮/行星轮 70%，太阳轮 80% |
+| **主支撑轴承** | `6809ZZ` ×2、`6701-2RS` ×5、`MR106-2RS` ×13 | 完整规格见下方校核 BOM |
+| **闭环控制方案** | Arduino Mega2560 + AS5600（I2C `0x36`）+ 双向 ESC（Pin 9） | 3200 Hz 角度采样（中值滤波）+ 1000 Hz PID 控制 |
+| **重复定位实测** | `n = 120` 组数据（见 [`experiments/repeatability/data.xlsx`](./experiments/repeatability/data.xlsx)） | 编码器最终角偏差均值 `-1.19°`，标准差 `0.53°` |
+| **推荐润滑** | 虎头 0 号润滑脂（或低黏度塑料兼容润滑脂） | 装配时均匀涂抹于齿面与销轴 |
 
 ---
 
-##  安装与使用
+## 目录结构
 
-### 环境准备
-*   3D 建模软件（如 **SolidWorks**, **Fusion 360**）用于查看模型。
-*   机械装配工具（扭矩扳手、螺丝刀套装等）。
-
-### 安装步骤
-1.  **获取模型**：
-
-模型文件位于 `models/` 目录下（提供 STEP 和 SLDPRT 格式）。
-
-2.  **机械安装**：
-*   确保安装面平整清洁。
-*   使用规定的螺栓（如 M8）和扭矩（**80 N·m**）紧固。
-*   保证输入轴与驱动电机轴、输出轴与负载轴的**同轴度**（建议 ≤ 0.03mm）。
-
-3.  **润滑**：
-*   首次使用前，加注适量的 **ISO VG 220** 工业齿轮油至油窗中线。
-*   每运行 2000 小时或一年后更换润滑油。
-
-## 致谢
-“感谢项目组成员岳国文，田宇鑫在项目迭代与数据处理中做出的贡献，感谢张东老师在项目方案上的精准指导，也感谢项目组其他成员的通力协作。”
-
-## 加入社区
-扫一扫，加入QQ群，一起手搓机器人
-
-![](QQ群.png)
-
+```text
+3D-Printed-Cycloidal-Drive-V1/
+├── cad/                               # 全套有效 SolidWorks 零件 (.SLDPRT) 与 .STEP 支架
+│   └── README.md                      # 零件清单、缺失 0B 隔圈说明与切片建议
+├── firmware/
+│   └── position_lock/
+│       ├── 2025_9_22_position_lock.ino  # Mega2560 + AS5600 + 双向电调位置闭环固件
+│       └── readme.txt                 # 固件架构与串口命令说明
+├── experiments/
+│   └── repeatability/                 # 120 组重复定位精度实验数据、Python 绘图脚本与结果图
+│       ├── data.xlsx                  # 实测原始数据表
+│       ├── requirements.txt           # Python 绘图依赖清单
+│       ├── BoxPlot_Enhanced.py / box plot.py / Histogram.py / Line Chart.py / Regression Plot.py / Scatter Plot.py
+│       └── *.png                      # 折线图、直方图、箱线图、散点图与线性回归分析图
+├── docs/
+│   ├── ASSEMBLY.md                    # Markdown 版分步装配手册（整理自装配详解.docx）
+│   ├── 装配详解.docx                  # 带实物步骤图的原版 Word 装配文档
+│   ├── Bom表.xlsx                     # 原版含采购参考链接的物料表
+│   └── 打印说明.txt                   # 原版 3D 打印与润滑建议
+├── assets/                            # 爆炸图、演示视频、各零件渲染图与社群二维码
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+└── LICENSE                            # CC-BY-SA-4.0 开源许可证
+```
 
 ---
+
+## 硬件物料清单（校核 BOM）
+
+> 原始采购链接表位于 [`docs/Bom表.xlsx`](./docs/Bom表.xlsx)。下表已根据装配手册对轴承型号笔误进行了精确标注：
+
+| 类别 | 名称 | 实际尺寸 / 规格 | 数量 | 备注 |
+|---|---|---|---:|---|
+| 轴承 | `MR106-2RS` | 内径 6 × 外径 10 × 厚 3 mm（双面密封） | 13 | 输出销轴 ×12 + 输出轴中心 ×1 |
+| 轴承 | `6701-2RS` | 内径 12 × 外径 18 × 厚 4 mm（双面密封） | 5 | 摆线轮 ×2 + 行星轮 ×3（原 Excel 误写型号名，尺寸为 12×18） |
+| 轴承 | `6809ZZ` | 内径 45 × 外径 58 × 厚 7 mm | 2 | 针齿外壳主输出端支撑 |
+| 螺钉 | 内六角圆柱头螺钉 | `M3×55 mm` / `M3×25 mm` / `M3×16 mm` / `M3×8 mm` | 4 / 6 / 8 / 4 | 建议按包装多备 |
+| 嵌件 | 热熔铜螺母 | `M3×4×5 mm` | 22 | 电烙铁压入输出轴、针齿壳与齿圈 |
+| 隔离柱 | 六角铜隔离柱 | `M4×12 mm` | 若干 | 行星架连接定位 |
+| 电控 *(可选)* | 闭环控制套件 | Arduino Mega2560 + 无刷电机 + 双向电调 + AS5600 磁编码器 | 1 套 | 用于位置闭环与精度测试 |
+
+---
+
+## 闭环控制固件与精度实测
+
+### 1. 装配与 3D 打印
+- 详细 14 件零件说明及原 0 字节轴承隔圈替代方案请参阅 **[`cad/README.md`](./cad/README.md)**。
+- 分步装配流程与热熔螺母位置请参阅 **[`docs/ASSEMBLY.md`](./docs/ASSEMBLY.md)**（带图原版见 [`docs/装配详解.docx`](./docs/装配详解.docx)）。
+
+### 2. Mega2560 + AS5600 + 双向电调位置闭环
+- 固件位置：[`firmware/position_lock/2025_9_22_position_lock.ino`](./firmware/position_lock/2025_9_22_position_lock.ino)
+- 关键硬件接口：AS5600 接 I2C（地址 `0x36`），双向电调信号线接 **`Pin 9`**（中立脉宽 `1470 us`，正转 `1510~1540 us`，反转 `1430~1400 us`），支持串口实时设定目标角度、在线调节 PID 参数与停机保护。
+
+### 3. 重复定位精度数据分析
+```bash
+cd experiments/repeatability
+pip install -r requirements.txt
+python BoxPlot_Enhanced.py
+```
+
+<p align="center">
+  <img src="./experiments/repeatability/箱线图_散点图.png" alt="重复定位误差箱线图与散点图分析" width="680"/>
+</p>
+
+---
+
+## MOOC2.AI · 墨刻具身工场开源生态
+
+| 类别 | 开源仓库 | 简介 |
+|---|---|---|
+| 参数化 CAD & 仿真 | [AISCAD](https://github.com/zhangdong-cheku/AISCAD) | 开源参数化 3D CAD、`.scadz` 多零件拆装、MuJoCo/Rapier 物理仿真、FEM 与离线 AI 建模工作台 |
+| 机械臂与关节 | **[3D-Printed-Cycloidal-Drive-V1](https://github.com/zhangdong-cheku/3D-Printed-Cycloidal-Drive-V1)** | **本项目**：70.115:1 3D 打印行星摆线复合减速机（含闭环固件与 120 组实测数据） |
+| 机械臂与关节 | [3D-Printed-Cycloidal-Drive-V2](https://github.com/zhangdong-cheku/3D-Printed-Cycloidal-Drive-V2) | 225:1 双摆线升级版关节执行器（含 SimpleFOC 与 BLE 多机上位机） |
+| 机械臂与关节 | [6-DOF_Articulated_Robot_ArmV1](https://github.com/zhangdong-cheku/6-DOF_Articulated_Robot_ArmV1) | 基于本系列摆线关节构建的六自由度机械臂 |
+| 机械臂与关节 | [MOOC2_ROBOT](https://github.com/zhangdong-cheku/MOOC2_ROBOT) | 木克兔桌面具身机械臂 |
+| 末端执行器 | [Multi-Finger-Dexterous-Manipulator](https://github.com/zhangdong-cheku/Multi-Finger-Dexterous-Manipulator) | 10 舵机五指灵巧操作手 |
+| 末端执行器 | [Rotary_Gripper_EE](https://github.com/zhangdong-cheku/Rotary_Gripper_EE) | 旋转手腕开合夹爪末端执行器 |
+| 感知与遥操作 | [Embodied_Perception_Head](https://github.com/zhangdong-cheku/Embodied_Perception_Head) | 仿生多舵机具身感知头 |
+| 感知与遥操作 | [Embodied_Learning_Operator](https://github.com/zhangdong-cheku/Embodied_Learning_Operator) | 4 路 AS5600 具身学习操控器 |
+| 感知与遥操作 | [Hand-Vision-Perception-System](https://github.com/zhangdong-cheku/Hand-Vision-Perception-System) | 手部视觉姿态感知系统 |
+| 感知与遥操作 | [Robotic-Arm-Teleoperation-System](https://github.com/zhangdong-cheku/Robotic-Arm-Teleoperation-System) | 机械臂远程遥操作系统 |
+| 移动与整机平台 | [VLS-AGV](https://github.com/zhangdong-cheku/VLS-AGV) | 垂直滑台自主机器人小车 |
+| 移动与整机平台 | [Dual-Arm_Wheeled_Robot](https://github.com/zhangdong-cheku/Dual-Arm_Wheeled_Robot) | 双臂轮式具身机器人整机路线图 |
+
+---
+
+## 致谢与社区
+
+感谢项目组成员 **岳国文**、**田宇鑫** 在项目迭代、装配验证与实验数据处理中做出的贡献，感谢 **张冬老师** 在项目方案上的精准指导，也感谢项目组其他成员的通力协作。
+
+<p align="center">
+  <img src="./assets/QQ群.png" alt="开源社区交流 QQ 群二维码" width="320"/>
+</p>
+
+## 开源协议
+
+本项目遵循 **[Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0)](./LICENSE)** 开源许可证。
